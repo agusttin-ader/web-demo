@@ -96,7 +96,7 @@
     "activeSites": "{count} live sites with real clients",
     "demo": "Demo",
     "demoHint": "Ready to adapt to your industry",
-    "featuredCase": "Featured case",
+    "featuredCase": "Recent",
     "problem": "Problem",
     "solution": "Solution",
     "result": "Result",
@@ -117,6 +117,13 @@
     }
   },
   "projects": {
+    "dr-stoppini-gallagher": {
+      "description": "Site for head and neck and maxillofacial surgery: training, first visit, locations and appointments in CABA, San Isidro and Junín.",
+      "imageAlt": "Dr. Maximiliano Stoppini Gallagher's site: head and neck surgery, locations and appointments",
+      "problem": "Patients arrived anxious, unsure where he practiced or what the first visit was like.",
+      "solution": "Site with career path, how the first visit works, FAQ, location map and booking via WhatsApp and clinic portals.",
+      "result": "Own channel at drstoppinigallagher.com, with clear booking across three cities."
+    },
     "dr-chinski": {
       "description": "Site for aesthetic, functional and revision rhinoplasty: cases, the team, appointments and consults in Buenos Aires.",
       "imageAlt": "Dr. Chinski Rhinoplasty site: nose surgery, before-and-after cases and appointments in Buenos Aires",

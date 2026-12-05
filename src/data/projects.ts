@@ -41,8 +41,6 @@ export interface Project {
   result: string;
   technologies: string[];
   type: ProjectType;
-  /** Proyecto principal en la sección portfolio */
-  featured?: boolean;
   demo?: string;
   github?: string;
   /** @deprecated use technologies */
@@ -53,7 +51,34 @@ export interface Project {
   link?: string;
 }
 
+/** El primer proyecto `production` de la lista se muestra como "Reciente": sumá los nuevos arriba de todo. */
 export const projects: Project[] = [
+  {
+    id: "dr-stoppini-gallagher",
+    title: "Dr. Stoppini Gallagher",
+    client: "Dr. Maximiliano Stoppini Gallagher",
+    description:
+      "Sitio para cirugía de cabeza y cuello y maxilofacial: formación, primera consulta, sedes y turnos en CABA, San Isidro y Junín.",
+    image: "/images/logos/stoppini-ms.svg",
+    logo: "/images/logos/stoppini-ms.svg",
+    mockupDesktop: "/images/mockups/dr-stoppini-gallagher-desktop.jpg",
+    mockupMobile: "/images/mockups/dr-stoppini-gallagher-mobile-v3.jpg",
+    logoCrisp: true,
+    mediaTheme: "medical",
+    imageAlt:
+      "Sitio del Dr. Maximiliano Stoppini Gallagher: cirugía de cabeza y cuello, sedes y turnos",
+    stack: "Next.js · Cirugía · Turnos",
+    problem:
+      "Los pacientes llegaban con miedo y sin saber dónde atendía ni cómo era la primera consulta.",
+    solution:
+      "Sitio con trayectoria, cómo es la consulta, FAQ, mapa de sedes y pedido de turno por WhatsApp y portales.",
+    result:
+      "Canal propio en drstoppinigallagher.com, con turnos claros en tres ciudades.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WhatsApp", "Vercel"],
+    type: "production",
+    demo: "https://drstoppinigallagher.com/",
+    link: "https://drstoppinigallagher.com/",
+  },
   {
     id: "dr-chinski",
     title: "Dr. Chinski Rinoplastia",
@@ -63,7 +88,7 @@ export const projects: Project[] = [
     image: "/images/logos/chinski.png",
     logo: "/images/logos/chinski.png",
     mockupDesktop: "/images/mockups/dr-chinski-desktop.jpg",
-    mockupMobile: "/images/mockups/dr-chinski-mobile.jpg",
+    mockupMobile: "/images/mockups/dr-chinski-mobile-v3.jpg",
     logoCrisp: true,
     mediaTheme: "chinski",
     imageAlt:
@@ -84,7 +109,6 @@ export const projects: Project[] = [
       "Vercel",
     ],
     type: "production",
-    featured: true,
     demo: "https://rinoplastia.com.ar/",
     link: "https://rinoplastia.com.ar/",
   },
@@ -97,7 +121,7 @@ export const projects: Project[] = [
     image: "/images/logos/rhinoscopy-logo-hero-sombra.png",
     logo: "/images/logos/rhinoscopy-logo-hero-sombra.png",
     mockupDesktop: "/images/mockups/rhinoscopy-desktop.jpg",
-    mockupMobile: "/images/mockups/rhinoscopy-mobile.jpg",
+    mockupMobile: "/images/mockups/rhinoscopy-mobile-v3.jpg",
     mediaTheme: "rhinoscopy",
     imageAlt:
       "Sitio de Rhinoscopy: formación en rinología, Rhinoscopy Meet, webinars y certificados",
@@ -129,7 +153,7 @@ export const projects: Project[] = [
     image: "/images/alopatagonia-home.webp",
     logo: "/images/logos/alopatagonia.png",
     mockupDesktop: "/images/mockups/alo-patagonia-desktop.jpg",
-    mockupMobile: "/images/mockups/alo-patagonia-mobile.jpg",
+    mockupMobile: "/images/mockups/alo-patagonia-mobile-v3.jpg",
     mediaTheme: "patagonia",
     imageAlt:
       "Sitio web de Alo Patagonia: viajes por la Patagonia con itinerarios claros y consulta por WhatsApp",
@@ -160,7 +184,7 @@ export const projects: Project[] = [
     image: "/images/laguarida-instrumentos.webp",
     logo: "/images/logos/laguarida.png",
     mockupDesktop: "/images/mockups/la-guarida-desktop.jpg",
-    mockupMobile: "/images/mockups/la-guarida-mobile.jpg",
+    mockupMobile: "/images/mockups/la-guarida-mobile-v3.jpg",
     mediaTheme: "guarida",
     imageAlt:
       "Landing page de La Guarida Instrumentos: catálogo visual de instrumentos musicales y contacto directo",
@@ -185,7 +209,7 @@ export const projects: Project[] = [
     image: "/images/drakarmijos-home.png",
     logo: "/images/logos/karmijos.png",
     mockupDesktop: "/images/mockups/dra-karla-armijos-desktop.jpg",
-    mockupMobile: "/images/mockups/dra-karla-armijos-mobile.jpg",
+    mockupMobile: "/images/mockups/dra-karla-armijos-mobile-v3.jpg",
     logoScreenBlend: true,
     mediaTheme: "medical",
     imageAlt:
@@ -211,7 +235,7 @@ export const projects: Project[] = [
     image: "/images/drlopezmoris-home.jpg",
     logo: "/images/logos/lopezmoris.png",
     mockupDesktop: "/images/mockups/dr-lopez-moris-desktop.jpg",
-    mockupMobile: "/images/mockups/dr-lopez-moris-mobile.jpg",
+    mockupMobile: "/images/mockups/dr-lopez-moris-mobile-v3.jpg",
     logoCrisp: true,
     mediaTheme: "medical",
     imageAlt:
@@ -237,12 +261,8 @@ export const projects: Project[] = [
 ];
 
 export function getFeaturedProjects(): Project[] {
-  const featured = projects.filter(
-    (p) => p.featured && p.type === "production",
-  );
-  if (featured.length) return featured;
-  const fallback = projects.find((p) => p.type === "production");
-  return fallback ? [fallback] : [];
+  const recent = projects.find((p) => p.type === "production");
+  return recent ? [recent] : [];
 }
 
 export function getFeaturedProject(): Project | undefined {
@@ -251,6 +271,7 @@ export function getFeaturedProject(): Project | undefined {
 
 /** Orden de la grilla (izq → der, arr → abj). La Guarida queda última, con el arte a su derecha. */
 const PRODUCTION_GRID_ORDER = [
+  "dr-chinski",
   "alo-patagonia",
   "rhinoscopy",
   "dr-lopez-moris",

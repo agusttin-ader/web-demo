@@ -36,6 +36,7 @@ export function ClientLogos({
                 width={logo.width ?? 200}
                 height={logo.height ?? 72}
                 sizes={imageSizes}
+                unoptimized={logo.src.endsWith(".svg")}
                 className={imageMaxClass}
               />
             </ExternalLink>

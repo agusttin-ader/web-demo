@@ -96,7 +96,7 @@
     "activeSites": "{count} sitios activos con clientes reales",
     "demo": "Demo",
     "demoHint": "Funcionalidad lista para adaptar a tu rubro",
-    "featuredCase": "Caso destacado",
+    "featuredCase": "Reciente",
     "problem": "Problema",
     "solution": "Solución",
     "result": "Resultado",
@@ -117,6 +117,13 @@
     }
   },
   "projects": {
+    "dr-stoppini-gallagher": {
+      "description": "Sitio para cirugía de cabeza y cuello y maxilofacial: formación, primera consulta, sedes y turnos en CABA, San Isidro y Junín.",
+      "imageAlt": "Sitio del Dr. Maximiliano Stoppini Gallagher: cirugía de cabeza y cuello, sedes y turnos",
+      "problem": "Los pacientes llegaban con miedo y sin saber dónde atendía ni cómo era la primera consulta.",
+      "solution": "Sitio con trayectoria, cómo es la consulta, FAQ, mapa de sedes y pedido de turno por WhatsApp y portales.",
+      "result": "Canal propio en drstoppinigallagher.com, con turnos claros en tres ciudades."
+    },
     "dr-chinski": {
       "description": "Sitio de rinoplastia estética, funcional y reparadora: casos, equipo, turnos y consulta en Buenos Aires.",
       "imageAlt": "Sitio de Dr. Chinski Rinoplastia: cirugía de nariz, casos antes y después y turnos en Buenos Aires",

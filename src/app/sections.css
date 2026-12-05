@@ -655,73 +655,110 @@
     transform: translateZ(0);
   }
 
+  /* iPhone 17 Pro Max: metal rim, black bezel, Dynamic Island, side buttons. Sizes in cqw scale with the phone. */
   .device-mockup__phone {
     position: relative;
     z-index: 2;
     flex: 0 0 auto;
     width: clamp(5.75rem, 38%, 8rem);
     margin-left: -1.85rem;
-    aspect-ratio: 390 / 844;
+    container-type: inline-size;
     transition: transform 0.5s var(--ease-out);
+  }
+
+  .device-mockup__phone-buttons {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  .device-mockup__phone-buttons::before,
+  .device-mockup__phone-buttons::after {
+    content: "";
+    position: absolute;
+    width: 1.6cqw;
+    border-radius: 1cqw;
+  }
+
+  /* Action button + volume up/down */
+  .device-mockup__phone-buttons::before {
+    top: 19cqw;
+    left: -2.6cqw;
+    height: 52cqw;
+    background: linear-gradient(
+      180deg,
+      #8a8a8f 0 17%,
+      transparent 17% 29%,
+      #8a8a8f 29% 61%,
+      transparent 61% 69%,
+      #8a8a8f 69% 100%
+    );
+  }
+
+  /* Side button + Camera Control */
+  .device-mockup__phone-buttons::after {
+    top: 33cqw;
+    right: -2.6cqw;
+    height: 56cqw;
+    background: linear-gradient(
+      180deg,
+      #8a8a8f 0 38%,
+      transparent 38% 72%,
+      #6e6e73 72% 100%
+    );
   }
 
   .device-mockup__phone-bezel {
     position: relative;
     box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    padding: 0.28rem;
-    overflow: hidden;
-    border-radius: 1.2rem;
-    background: linear-gradient(165deg, #2c2c30 0%, #0a0a0c 48%, #16161a 100%);
+    padding: 3.2cqw;
+    border-radius: 17cqw;
+    background: #030303;
+    box-shadow: inset 0 0 0 0.4cqw rgb(255 255 255 / 0.06);
+  }
+
+  .device-mockup__phone-bezel::before {
+    content: "";
+    position: absolute;
+    inset: -1.5cqw;
+    z-index: -1;
+    border-radius: 18.5cqw;
     box-shadow:
-      0 18px 36px rgb(0 0 0 / 0.55),
-      0 0 0 1px rgb(255 255 255 / 0.12),
-      inset 0 0 0 1px rgb(255 255 255 / 0.06);
+      0 0 0 0.25cqw rgb(0 0 0 / 0.55),
+      0 18px 36px rgb(0 0 0 / 0.55);
+    background: linear-gradient(
+      135deg,
+      #c7c7cc 0%,
+      #6e6e73 22%,
+      #3a3a3c 50%,
+      #6e6e73 78%,
+      #c7c7cc 100%
+    );
   }
 
   .device-mockup__phone-screen {
     position: relative;
     width: 100%;
-    max-height: 100%;
-    aspect-ratio: 390 / 844;
+    aspect-ratio: 393 / 852;
     overflow: hidden;
-    border-radius: 0.92rem;
+    border-radius: 13.8cqw;
     background: #050505;
-  }
-
-  .device-mockup__phone-screen > span {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
   }
 
   .device-mockup__phone-notch {
     position: absolute;
-    top: 0.42rem;
+    top: 5.8cqw;
     left: 50%;
     z-index: 4;
-    width: 22%;
-    min-width: 1.1rem;
-    max-width: 2.1rem;
-    height: 0.22rem;
+    width: 30cqw;
+    height: 8.6cqw;
     border-radius: 999px;
-    background: #000;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+    background:
+      radial-gradient(circle at 80% 50%, #1d2a3a 0 1.4cqw, #0b0f14 1.5cqw 2cqw, transparent 2.1cqw),
+      #000;
     transform: translateX(-50%);
     pointer-events: none;
-  }
-
-  .client-mockups--compact .device-mockup__phone-notch {
-    top: 0.36rem;
-    width: 24%;
-    height: 0.18rem;
-    min-width: 0.85rem;
-    max-width: 1.45rem;
   }
 
   .client-mockups {
@@ -851,6 +888,30 @@
     .portfolio__production-grid .production-card__stage--mockup {
       aspect-ratio: 5 / 4;
       min-height: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .device-mockup {
+      padding: 0.75rem 0.75rem 1.5rem;
+    }
+
+    .device-mockup__cluster {
+      display: block;
+      padding-right: 18%;
+    }
+
+    .device-mockup__desktop {
+      max-width: none;
+      width: 100%;
+    }
+
+    .device-mockup__phone {
+      position: absolute;
+      right: 0;
+      bottom: -0.9rem;
+      width: 30%;
+      margin-left: 0;
     }
   }
 
@@ -2388,7 +2449,7 @@
     }
 
     .overview__logos .client-logos__item--mono img {
-      filter: none;
+      filter: brightness(0);
       opacity: 1;
     }
   }

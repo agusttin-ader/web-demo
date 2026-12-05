@@ -47,6 +47,7 @@ export function DeviceMockup({
         </div>
 
         <div className="device-mockup__phone">
+          <span className="device-mockup__phone-buttons" aria-hidden />
           <div className="device-mockup__phone-bezel">
             <div className="device-mockup__phone-screen">
               <Image
@@ -60,6 +61,7 @@ export function DeviceMockup({
                 loading={priority ? "eager" : "lazy"}
               />
             </div>
+            <span className="device-mockup__phone-notch" aria-hidden />
           </div>
         </div>
       </div>

@@ -46,6 +46,14 @@ export type TrustLogo = {
 
 export const TRUST_LOGOS: readonly TrustLogo[] = [
   {
+    id: "dr-stoppini-gallagher",
+    src: "/images/logos/stoppini-ms.svg",
+    alt: "Dr. Maximiliano Stoppini Gallagher",
+    href: "https://drstoppinigallagher.com/",
+    width: 72,
+    height: 72,
+  },
+  {
     id: "dr-chinski",
     src: "/images/logos/chinski.png",
     alt: "Dr. Chinski Rinoplastia",
